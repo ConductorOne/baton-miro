@@ -4,7 +4,7 @@
 
 `baton-miro` is a connector for Baton built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 ## Connector Capabilities
 
@@ -50,13 +50,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_MIRO_ACCESS_TOKEN=token public.ecr.aws/conductorone/baton-miro:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-miro/cmd/baton-miro@main
 
 baton-miro
